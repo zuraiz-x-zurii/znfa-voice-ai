@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>ZNFA Voice AI — Turn text into speech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZNFA <b>VOICE AI</b></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#"><span>✳</span> Text to Speech</a>
+      <div class="side-label lower">YOUR SPACE</div>
+      <div class="side-note">Your generated audio will be ready to download after each conversion.</div>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span id="connectionLabel">Checking connection…</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">Z</span> ZNFA VOICE AI</div>
+        <div class="breadcrumb">Workspace <span>/</span> Text to Speech</div>
+        <div class="top-pill"><span class="status-dot"></span> AI STUDIO</div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow"><span class="spark">✦</span> YOUR VOICE, YOUR STORY</div>
+        <h1>Give your words<br><span>a voice.</span></h1>
+        <p>Turn text into natural-sounding speech with AI. Create voiceovers in seconds.</p>
+      </section>
+
+      <section class="studio">
+        <div class="studio-head">
+          <div><div class="section-kicker">VOICE STUDIO</div><h2>Text to Speech</h2></div>
+          <div class="secure-tag">● SECURE GENERATION</div>
+        </div>
+
+        <label class="field-label" for="script">YOUR SCRIPT <span id="charCount">0 / 5,000</span></label>
+        <textarea id="script" maxlength="5000" placeholder="Type or paste your text here…&#10;&#10;Your words will be transformed into lifelike speech. Try a sentence in English or Urdu to get started."></textarea>
+
+        <div class="controls">
+          <div class="control">
+            <label class="field-label" for="voice">VOICE</label>
+            <select id="voice"><option value="">Loading voices…</option></select>
+          </div>
+          <div class="control">
+            <label class="field-label" for="model">VOICE MODEL</label>
+            <select id="model">
+              <option value="eleven_multilingual_v2">Multilingual v2</option>
+              <option value="eleven_v3">Expressive v3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="hint">MP3 audio · English & supported languages</div>
+          <button id="generate"><span>✦</span> Generate speech <span class="arrow">→</span></button>
+        </div>
+        <div id="message" class="message" role="status"></div>
+
+        <div id="result" class="result hidden">
+          <div class="result-title"><span class="play-icon">▶</span><div><b>Your audio is ready</b><small>Generated MP3 · ZNFA Voice AI</small></div></div>
+          <audio id="player" controls></audio>
+          <a id="download" class="download" download="znfa-voice.mp3">↓ Download MP3</a>
+        </div>
+      </section>
+
+      <footer><span>ZNFA VOICE AI</span><span>Powered by ElevenLabs API</span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
